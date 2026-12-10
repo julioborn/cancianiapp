@@ -48,7 +48,7 @@ export default async function BienvenidaPage() {
       <div className="flex items-center justify-between">
         <Link
           href="/"
-          className="flex h-14 items-center gap-3 rounded-full bg-wine-950 px-6 font-semibold text-gold-500"
+          className="tap-feedback flex h-14 items-center gap-3 rounded-full bg-wine-950 px-6 font-semibold text-gold-500"
         >
           Iniciar
           <span className="flex size-8 items-center justify-center rounded-full bg-gold-500 text-wine-950">
@@ -57,7 +57,7 @@ export default async function BienvenidaPage() {
         </Link>
         <Link
           href="/config"
-          className="flex flex-col items-center gap-1 text-xs text-cream-100/70"
+          className="tap-feedback flex flex-col items-center gap-1 text-xs text-cream-100/70"
         >
           <Settings className="size-6" />
           Config.

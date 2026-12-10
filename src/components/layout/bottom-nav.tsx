@@ -33,7 +33,7 @@ export function BottomNav({ tone = "light" }: { tone?: "light" | "dark" }) {
             key={href}
             href={href}
             className={cn(
-              "flex flex-col items-center gap-1 text-xs font-medium",
+              "tap-feedback flex flex-col items-center gap-1 text-xs font-medium",
               active ? activeColor : inactiveColor,
             )}
           >

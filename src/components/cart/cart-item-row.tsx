@@ -34,7 +34,11 @@ export function CartItemRow({ item }: { item: CartItem }) {
               {formatCurrency(item.pricePerKg * item.weightKg)}
             </p>
           </div>
-          <button onClick={() => removeItem(item.productId)} aria-label="Quitar">
+          <button
+            onClick={() => removeItem(item.productId)}
+            aria-label="Quitar"
+            className="tap-feedback -m-2 flex size-9 items-center justify-center p-2"
+          >
             <Trash2 className="size-5 text-cream-100/70" />
           </button>
         </div>
@@ -42,7 +46,7 @@ export function CartItemRow({ item }: { item: CartItem }) {
         <div className="flex items-center gap-3">
           <button
             onClick={() => setWeight(item.productId, item.weightKg - 0.1)}
-            className="flex size-7 items-center justify-center rounded-full bg-gold-500 text-wine-950"
+            className="tap-feedback flex size-9 items-center justify-center rounded-full bg-gold-500 text-wine-950"
             aria-label="Reducir"
           >
             <Minus className="size-3.5" />
@@ -50,7 +54,7 @@ export function CartItemRow({ item }: { item: CartItem }) {
           <span className="text-sm font-semibold">{formatWeight(item.weightKg)}</span>
           <button
             onClick={() => setWeight(item.productId, item.weightKg + 0.1)}
-            className="flex size-7 items-center justify-center rounded-full bg-gold-500 text-wine-950"
+            className="tap-feedback flex size-9 items-center justify-center rounded-full bg-gold-500 text-wine-950"
             aria-label="Aumentar"
           >
             <Plus className="size-3.5" />

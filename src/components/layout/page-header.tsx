@@ -16,7 +16,7 @@ export function PageHeader({
       <div className="flex items-center gap-3">
         <Link
           href={backHref}
-          className="flex size-10 shrink-0 items-center justify-center rounded-full bg-cream-100 text-wine-950"
+          className="tap-feedback flex size-10 shrink-0 items-center justify-center rounded-full bg-cream-100 text-wine-950"
         >
           <ArrowLeft className="size-5" />
         </Link>

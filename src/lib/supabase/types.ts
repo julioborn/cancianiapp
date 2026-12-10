@@ -286,6 +286,11 @@ export interface Database {
       };
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      search_products: {
+        Args: { search_query: string };
+        Returns: { id: string }[];
+      };
+    };
   };
 }

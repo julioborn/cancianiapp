@@ -14,7 +14,7 @@ export default function ConfigPage() {
         <form action={signOut}>
           <button
             type="submit"
-            className="flex w-full items-center gap-3 rounded-xl bg-cream-200 px-5 py-4 text-left text-wine-950"
+            className="tap-feedback flex w-full items-center gap-3 rounded-xl bg-cream-200 px-5 py-4 text-left text-wine-950"
           >
             <LogOut className="size-5" />
             Cerrar sesión

@@ -59,7 +59,7 @@ export default async function HomePage() {
             <h2 className="font-display text-xl font-bold text-wine-950">Los más elegidos</h2>
             <Link
               href={`/categoria/${categories[0]?.slug ?? ""}`}
-              className="text-sm font-semibold text-gold-600"
+              className="tap-feedback text-sm font-semibold text-gold-600"
             >
               Ver todo
             </Link>
@@ -74,7 +74,7 @@ export default async function HomePage() {
         <section className="bg-cream-100 px-5 pb-2">
           <Link
             href="/nosotros"
-            className="flex flex-col items-start justify-end overflow-hidden rounded-2xl bg-wine-gradient px-6 py-10"
+            className="tap-feedback flex flex-col items-start justify-end overflow-hidden rounded-2xl bg-wine-gradient px-6 py-10"
           >
             <CancianiWordmark className="h-7 text-gold-500" />
             <span className="mt-2 text-sm text-cream-100/80">

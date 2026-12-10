@@ -68,28 +68,28 @@ export default function LoginPage() {
           <>
             <button
               onClick={() => signInWithProvider("apple")}
-              className="flex h-14 items-center justify-center gap-2 rounded-full bg-cream-100 font-semibold text-wine-950"
+              className="tap-feedback flex h-14 items-center justify-center gap-2 rounded-full bg-cream-100 font-semibold text-wine-950"
             >
               <AppleIcon className="size-5" />
               Continuar con Apple
             </button>
             <button
               onClick={() => setShowEmailForm(true)}
-              className="flex h-14 items-center justify-center rounded-full bg-wine-800 font-semibold text-cream-100"
+              className="tap-feedback flex h-14 items-center justify-center rounded-full bg-wine-800 font-semibold text-cream-100"
             >
               Continuar con e-mail
             </button>
             <div className="flex gap-3">
               <button
                 onClick={() => signInWithProvider("google")}
-                className="flex h-14 flex-1 items-center justify-center gap-2 rounded-full bg-wine-800 font-semibold text-cream-100"
+                className="tap-feedback flex h-14 flex-1 items-center justify-center gap-2 rounded-full bg-wine-800 font-semibold text-cream-100"
               >
                 <GoogleIcon className="size-5" />
                 Google
               </button>
               <button
                 onClick={() => signInWithProvider("facebook")}
-                className="flex h-14 flex-1 items-center justify-center gap-2 rounded-full bg-wine-800 font-semibold text-cream-100"
+                className="tap-feedback flex h-14 flex-1 items-center justify-center gap-2 rounded-full bg-wine-800 font-semibold text-cream-100"
               >
                 <FacebookIcon className="size-5" />
                 Facebook

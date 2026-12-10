@@ -1,10 +1,9 @@
-import { createClient } from "@/lib/supabase/server";
+import { searchProducts } from "@/lib/data/catalog";
 import { PageHeader } from "@/components/layout/page-header";
 import { SearchBar } from "@/components/layout/search-bar";
 import { ProductCard } from "@/components/catalog/product-card";
 import { CartSummaryBar } from "@/components/catalog/cart-summary-bar";
 import { BottomNav } from "@/components/layout/bottom-nav";
-import type { CatalogProduct } from "@/lib/data/catalog";
 
 export default async function SearchPage({
   searchParams,
@@ -38,31 +37,4 @@ export default async function SearchPage({
       <BottomNav />
     </div>
   );
-}
-
-async function searchProducts(q: string): Promise<CatalogProduct[]> {
-  const supabase = await createClient();
-  const { data, error } = await supabase
-    .from("products")
-    .select(
-      "id, slug, name, short_description, price_per_kg, is_traceable, is_featured, product_images(url, sort_order)",
-    )
-    .eq("is_active", true)
-    .ilike("name", `%${q}%`)
-    .limit(20);
-
-  if (error) throw error;
-  return data.map((row) => {
-    const images = [...(row.product_images ?? [])].sort((a, b) => a.sort_order - b.sort_order);
-    return {
-      id: row.id,
-      slug: row.slug,
-      name: row.name,
-      shortDescription: row.short_description,
-      pricePerKg: Number(row.price_per_kg),
-      isTraceable: row.is_traceable,
-      isFeatured: row.is_featured,
-      imageUrl: images[0]?.url ?? null,
-    };
-  });
 }

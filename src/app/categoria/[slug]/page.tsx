@@ -50,19 +50,18 @@ export default async function CategoryPage({
       </header>
 
       <main className="flex-1 px-5 pt-6 pb-4">
-        <div className="flex items-baseline justify-between">
-          <h1 className="font-display text-2xl font-bold text-wine-950">{category.name}</h1>
-          <nav className="flex items-center gap-4 text-sm font-medium text-wine-950/60">
-            {otherCategories.map((c) => (
-              <Link key={c.slug} href={`/categoria/${c.slug}`}>
-                {c.name}
-              </Link>
-            ))}
-            <Link href={`/categoria/${slug}`} className="text-gold-600">
-              Ver todo
+        <h1 className="font-display text-2xl font-bold text-wine-950">{category.name}</h1>
+        <nav className="mt-2 flex gap-4 overflow-x-auto text-sm font-medium whitespace-nowrap text-wine-950/60">
+          {otherCategories.map((c) => (
+            <Link
+              key={c.slug}
+              href={`/categoria/${c.slug}`}
+              className="tap-feedback shrink-0"
+            >
+              {c.name}
             </Link>
-          </nav>
-        </div>
+          ))}
+        </nav>
 
         {cutTags.length > 0 && (
           <div className="mt-4">

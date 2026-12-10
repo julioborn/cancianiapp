@@ -85,7 +85,7 @@ export function DeliveryForm({
               setSlotId(null);
             }}
             className={cn(
-              "flex-1 rounded-full py-3 text-sm font-semibold",
+              "tap-feedback flex-1 rounded-full py-3 text-sm font-semibold",
               fulfillmentType === type ? "bg-gold-500 text-wine-950" : "bg-wine-950 text-cream-100",
             )}
           >
@@ -115,13 +115,13 @@ export function DeliveryForm({
                   placeholder="Ciudad"
                   value={newAddress.city}
                   onChange={(e) => setNewAddress((a) => ({ ...a, city: e.target.value }))}
-                  className="h-12 flex-1 rounded-full bg-cream-200 px-4 text-sm outline-none"
+                  className="h-12 min-w-0 flex-1 rounded-full bg-cream-200 px-4 text-sm outline-none"
                 />
                 <input
                   placeholder="Provincia"
                   value={newAddress.province}
                   onChange={(e) => setNewAddress((a) => ({ ...a, province: e.target.value }))}
-                  className="h-12 flex-1 rounded-full bg-cream-200 px-4 text-sm outline-none"
+                  className="h-12 min-w-0 flex-1 rounded-full bg-cream-200 px-4 text-sm outline-none"
                 />
               </div>
               <Button variant="wine" onClick={handleSaveAddress} disabled={pending}>
@@ -131,7 +131,7 @@ export function DeliveryForm({
           ) : (
             <button
               onClick={() => setShowNewAddressForm(true)}
-              className="mt-3 flex w-full items-center gap-2 text-left text-sm text-wine-950/80"
+              className="tap-feedback mt-3 flex w-full items-center gap-2 text-left text-sm text-wine-950/80"
             >
               <MapPin className="size-4 shrink-0" />
               {selectedAddress
@@ -150,7 +150,7 @@ export function DeliveryForm({
                 key={store.id}
                 onClick={() => setStoreLocationId(store.id)}
                 className={cn(
-                  "rounded-xl px-4 py-3 text-left text-sm",
+                  "tap-feedback rounded-xl px-4 py-3 text-left text-sm",
                   storeLocationId === store.id
                     ? "bg-wine-950 text-cream-100"
                     : "bg-cream-200 text-wine-950",
@@ -174,7 +174,7 @@ export function DeliveryForm({
               key={slot.id}
               onClick={() => setSlotId(slot.id)}
               className={cn(
-                "rounded-xl px-4 py-3 text-left",
+                "tap-feedback rounded-xl px-4 py-3 text-left",
                 slotId === slot.id ? "bg-wine-950 text-cream-100" : "bg-cream-200 text-wine-950",
               )}
             >
@@ -200,7 +200,7 @@ export function DeliveryForm({
           <button
             onClick={() => setPaymentMethod("card_on_delivery")}
             className={cn(
-              "rounded-xl px-4 py-3 text-left",
+              "tap-feedback rounded-xl px-4 py-3 text-left",
               paymentMethod === "card_on_delivery"
                 ? "bg-wine-950 text-cream-100"
                 : "bg-cream-200 text-wine-950",
@@ -212,7 +212,7 @@ export function DeliveryForm({
           <button
             onClick={() => setPaymentMethod("online_transfer")}
             className={cn(
-              "rounded-xl px-4 py-3 text-left",
+              "tap-feedback rounded-xl px-4 py-3 text-left",
               paymentMethod === "online_transfer"
                 ? "bg-wine-950 text-cream-100"
                 : "bg-cream-200 text-wine-950",

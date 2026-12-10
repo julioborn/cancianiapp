@@ -100,11 +100,19 @@ export function ReviewOrder() {
                   {formatCurrency(item.pricePerKg * item.weightKg)}
                 </p>
               </div>
-              <div className="flex items-center gap-2">
-                <button aria-label="Editar" onClick={() => router.push(`/producto/${item.slug}`)}>
+              <div className="flex items-center">
+                <button
+                  aria-label="Editar"
+                  onClick={() => router.push(`/producto/${item.slug}`)}
+                  className="tap-feedback flex size-9 items-center justify-center"
+                >
                   <Pencil className="size-4 text-cream-100/70" />
                 </button>
-                <button aria-label="Quitar" onClick={() => removeItem(item.productId)}>
+                <button
+                  aria-label="Quitar"
+                  onClick={() => removeItem(item.productId)}
+                  className="tap-feedback flex size-9 items-center justify-center"
+                >
                   <Trash2 className="size-4 text-cream-100/70" />
                 </button>
               </div>

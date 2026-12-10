@@ -8,7 +8,7 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
   return (
     <Link
       href={`/producto/${product.slug}`}
-      className="flex w-full flex-col overflow-hidden rounded-2xl bg-cream-100 shadow-sm"
+      className="tap-feedback flex w-full flex-col overflow-hidden rounded-2xl bg-cream-100 shadow-sm"
     >
       <div className="relative aspect-square w-full bg-cream-200">
         {product.isTraceable && (

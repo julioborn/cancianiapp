@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ChevronDown, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +15,7 @@ export function LocationPill({
   const subColor = tone === "onDark" ? "text-gold-500/80" : "text-wine-950/60";
 
   return (
-    <button className={cn("flex items-center gap-1.5 text-right", color)}>
+    <Link href="/perfil" className={cn("tap-feedback flex items-center gap-1.5 text-right", color)}>
       <MapPin className="size-4 shrink-0" />
       <span className="flex flex-col leading-tight">
         <span className="flex items-center gap-1 text-sm font-semibold">
@@ -23,6 +24,6 @@ export function LocationPill({
         </span>
         <span className={cn("text-xs", subColor)}>{city}</span>
       </span>
-    </button>
+    </Link>
   );
 }

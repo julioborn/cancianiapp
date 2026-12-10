@@ -48,13 +48,13 @@ export function ProductDetailView({ product }: { product: ProductDetail }) {
             <>
               <button
                 onClick={() => setImageIndex((i) => (i === 0 ? product.images.length - 1 : i - 1))}
-                className="absolute left-3 z-10 flex size-9 items-center justify-center rounded-full bg-cream-100/90 text-wine-950"
+                className="tap-feedback absolute left-3 z-10 flex size-9 items-center justify-center rounded-full bg-cream-100/90 text-wine-950"
               >
                 <ChevronLeft className="size-4" />
               </button>
               <button
                 onClick={() => setImageIndex((i) => (i + 1) % product.images.length)}
-                className="absolute right-3 z-10 flex size-9 items-center justify-center rounded-full bg-cream-100/90 text-wine-950"
+                className="tap-feedback absolute right-3 z-10 flex size-9 items-center justify-center rounded-full bg-cream-100/90 text-wine-950"
               >
                 <ChevronRight className="size-4" />
               </button>

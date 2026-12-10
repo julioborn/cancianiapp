@@ -27,13 +27,34 @@
   --font-sans: var(--font-interface);
 }
 
+html {
+  /* Removes the ~300ms tap delay mobile browsers use to detect double-tap-to-zoom. */
+  touch-action: manipulation;
+}
+
 body {
   background: var(--color-cream-100);
   color: var(--color-wine-950);
 }
 
+button,
+a {
+  /* Replaces the default grey/blue tap flash with our own .tap-feedback state. */
+  -webkit-tap-highlight-color: transparent;
+}
+
 @layer utilities {
   .bg-wine-gradient {
     background: linear-gradient(180deg, var(--color-wine-950) 0%, var(--color-wine-800) 65%, var(--color-wine-700) 100%);
+  }
+
+  /* Instant visual feedback on tap/click, independent of how long the actual
+     navigation or action takes to resolve. */
+  .tap-feedback {
+    transition: transform 100ms ease-out, opacity 100ms ease-out;
+  }
+  .tap-feedback:active {
+    transform: scale(0.96);
+    opacity: 0.85;
   }
 }

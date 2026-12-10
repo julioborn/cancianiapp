@@ -16,7 +16,10 @@ export function CartButton({ tone = "light" }: { tone?: "light" | "dark" }) {
   return (
     <Link
       href="/carrito"
-      className={cn("relative", tone === "light" ? "text-wine-950" : "text-cream-100")}
+      className={cn(
+        "tap-feedback relative",
+        tone === "light" ? "text-wine-950" : "text-cream-100",
+      )}
     >
       <ShoppingCart className="size-7" strokeWidth={1.75} />
       {count > 0 && (

@@ -126,6 +126,32 @@ export async function getProductsByCategory(
   return data.map(toCatalogProduct);
 }
 
+export async function searchProducts(searchQuery: string): Promise<CatalogProduct[]> {
+  const supabase = await createClient();
+
+  // Accent-insensitive match (so "vacio" finds "Vacío") via a SQL function —
+  // ilike alone treats accented and plain letters as different characters.
+  const { data: matches, error: matchError } = await supabase.rpc("search_products", {
+    search_query: searchQuery,
+  });
+  if (matchError) throw matchError;
+  if (matches.length === 0) return [];
+
+  const { data, error } = await supabase
+    .from("products")
+    .select(
+      "id, slug, name, short_description, price_per_kg, is_traceable, is_featured, product_images(url, sort_order)",
+    )
+    .eq("is_active", true)
+    .in(
+      "id",
+      matches.map((m) => m.id),
+    );
+
+  if (error) throw error;
+  return data.map(toCatalogProduct);
+}
+
 export async function getProductBySlug(slug: string): Promise<ProductDetail | null> {
   const supabase = await createClient();
   const { data, error } = await supabase

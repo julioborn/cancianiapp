@@ -25,7 +25,7 @@ export function CutTagFilter({
             key={tag.name}
             href={href}
             className={cn(
-              "shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold",
+              "tap-feedback shrink-0 rounded-full px-5 py-2.5 text-sm font-semibold",
               active ? "bg-gold-500 text-wine-950" : "bg-wine-950 text-cream-100",
             )}
           >
