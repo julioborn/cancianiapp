@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCategories, getFeaturedProducts } from "@/lib/data/catalog";
 import { getHeaderLocation } from "@/lib/data/checkout";
 import { BrandWordmark } from "@/components/brand/brand-wordmark";
+import { CancianiWordmark } from "@/components/brand/canciani-wordmark";
 import { LocationPill } from "@/components/layout/location-pill";
 import { CartButton } from "@/components/layout/cart-button";
 import { SearchBar } from "@/components/layout/search-bar";
@@ -73,10 +74,8 @@ export default async function HomePage() {
             href="/nosotros"
             className="flex flex-col items-start justify-end overflow-hidden rounded-2xl bg-wine-gradient px-6 py-10"
           >
-            <span className="font-display text-sm font-semibold text-gold-500 uppercase">
-              Canciani
-            </span>
-            <span className="mt-1 text-sm text-cream-100/80">
+            <CancianiWordmark className="h-7 text-gold-500" />
+            <span className="mt-2 text-sm text-cream-100/80">
               Conocé la historia detrás de cada corte →
             </span>
           </Link>

@@ -2,6 +2,7 @@ import { getHeaderLocation } from "@/lib/data/checkout";
 import { LocationPill } from "@/components/layout/location-pill";
 import { CartButton } from "@/components/layout/cart-button";
 import { BrandWordmark } from "@/components/brand/brand-wordmark";
+import { CancianiWordmark } from "@/components/brand/canciani-wordmark";
 import { BottomNav } from "@/components/layout/bottom-nav";
 
 export default async function AboutPage() {
@@ -16,7 +17,7 @@ export default async function AboutPage() {
 
       <main className="flex-1 px-5 pb-4">
         <div className="mb-4 flex justify-center">
-          <BrandWordmark className="text-cream-100" markClassName="text-gold-500 size-10" />
+          <BrandWordmark className="text-cream-100" markClassName="h-10" />
         </div>
 
         <div className="rounded-2xl bg-wine-950/50 p-6">
@@ -43,6 +44,10 @@ export default async function AboutPage() {
               todo esto respetando nuestras tradiciones e incorporando tecnología de vanguardia,
               trabajando para incorporar lo nuevo sin perder nuestra esencia.
             </p>
+          </div>
+
+          <div className="mt-6 flex justify-end">
+            <CancianiWordmark className="h-6 text-cream-100/80" />
           </div>
         </div>
       </main>
