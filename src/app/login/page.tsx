@@ -1,19 +1,18 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { signInWithEmail, signInWithProvider } from "@/lib/actions/auth";
+import { signInWithPassword, signUpWithPassword } from "@/lib/actions/auth";
 import { Button } from "@/components/ui/button";
-import { AppleIcon, FacebookIcon, GoogleIcon } from "@/components/brand/provider-icons";
 import { LogoMark } from "@/components/brand/logo-mark";
 
-type EmailState = { error?: string; sent?: boolean; email?: string } | null;
+type FormState = { error?: string; confirmEmailSent?: boolean; email?: string } | null;
 
 export default function LoginPage() {
-  const [showEmailForm, setShowEmailForm] = useState(false);
-  const [state, formAction, pending] = useActionState<EmailState, FormData>(
-    async (_prev, formData) => signInWithEmail(formData),
-    null,
-  );
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
+
+  const [state, formAction, pending] = useActionState<FormState, FormData>(async (_prev, formData) => {
+    return mode === "signin" ? signInWithPassword(formData) : signUpWithPassword(formData);
+  }, null);
 
   return (
     <main className="relative flex min-h-dvh flex-col justify-end overflow-hidden bg-wine-gradient px-6 pb-10">
@@ -36,12 +35,12 @@ export default function LoginPage() {
       </div>
 
       <div className="relative z-10 flex flex-col gap-3">
-        {state?.sent ? (
+        {state?.confirmEmailSent ? (
           <p className="rounded-2xl bg-cream-100/95 px-5 py-4 text-sm text-wine-950">
-            Te enviamos un link de acceso a <strong>{state.email}</strong>. Abrilo desde este
-            mismo dispositivo para entrar.
+            Te enviamos un e-mail de confirmación a <strong>{state.email}</strong>. Confirmá tu
+            cuenta desde ahí para poder ingresar.
           </p>
-        ) : showEmailForm ? (
+        ) : (
           <form action={formAction} className="flex flex-col gap-3">
             <input
               name="email"
@@ -53,49 +52,29 @@ export default function LoginPage() {
             <input
               name="password"
               type="password"
-              placeholder="Contraseña (si ya tenés una)"
+              required
+              minLength={6}
+              placeholder="Contraseña"
               className="h-14 rounded-full bg-cream-100 px-5 text-wine-950 outline-none placeholder:text-wine-950/50"
             />
             {state?.error && <p className="px-2 text-sm text-gold-500">{state.error}</p>}
             <Button type="submit" variant="wine" className="w-full" disabled={pending}>
-              {pending ? "Ingresando..." : "Continuar"}
+              {pending
+                ? mode === "signin"
+                  ? "Ingresando..."
+                  : "Creando cuenta..."
+                : mode === "signin"
+                  ? "Ingresar"
+                  : "Crear cuenta"}
             </Button>
-            <p className="px-2 text-center text-xs text-cream-100/60">
-              Con contraseña entrás al instante. Dejala vacía para recibir un link por e-mail.
-            </p>
+            <button
+              type="button"
+              onClick={() => setMode((m) => (m === "signin" ? "signup" : "signin"))}
+              className="tap-feedback px-2 text-center text-sm text-cream-100/70 underline"
+            >
+              {mode === "signin" ? "¿No tenés cuenta? Creá una" : "¿Ya tenés cuenta? Iniciá sesión"}
+            </button>
           </form>
-        ) : (
-          <>
-            <button
-              onClick={() => signInWithProvider("apple")}
-              className="tap-feedback flex h-14 items-center justify-center gap-2 rounded-full bg-cream-100 font-semibold text-wine-950"
-            >
-              <AppleIcon className="size-5" />
-              Continuar con Apple
-            </button>
-            <button
-              onClick={() => setShowEmailForm(true)}
-              className="tap-feedback flex h-14 items-center justify-center rounded-full bg-wine-800 font-semibold text-cream-100"
-            >
-              Continuar con e-mail
-            </button>
-            <div className="flex gap-3">
-              <button
-                onClick={() => signInWithProvider("google")}
-                className="tap-feedback flex h-14 flex-1 items-center justify-center gap-2 rounded-full bg-wine-800 font-semibold text-cream-100"
-              >
-                <GoogleIcon className="size-5" />
-                Google
-              </button>
-              <button
-                onClick={() => signInWithProvider("facebook")}
-                className="tap-feedback flex h-14 flex-1 items-center justify-center gap-2 rounded-full bg-wine-800 font-semibold text-cream-100"
-              >
-                <FacebookIcon className="size-5" />
-                Facebook
-              </button>
-            </div>
-          </>
         )}
       </div>
     </main>

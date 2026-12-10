@@ -11,41 +11,35 @@ async function siteOrigin() {
   return `${proto}://${host}`;
 }
 
-export async function signInWithEmail(formData: FormData) {
+export async function signInWithPassword(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
-  if (!email) return { error: "Ingresá tu e-mail." };
+  if (!email || !password) return { error: "Completá tu e-mail y contraseña." };
 
   const supabase = await createClient();
-
-  // Password sign-in needs no outgoing email, so it's unaffected by the auth
-  // email rate limit — useful while a custom SMTP provider isn't set up yet.
-  if (password) {
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) return { error: error.message };
-    redirect("/");
-  }
-
-  const { error } = await supabase.auth.signInWithOtp({
-    email,
-    options: { emailRedirectTo: `${await siteOrigin()}/auth/callback` },
-  });
-
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) return { error: error.message };
-  return { sent: true, email };
+  redirect("/");
 }
 
-export async function signInWithProvider(provider: "google" | "facebook" | "apple") {
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider,
-    options: { redirectTo: `${await siteOrigin()}/auth/callback` },
-  });
+export async function signUpWithPassword(formData: FormData) {
+  const email = String(formData.get("email") ?? "").trim();
+  const password = String(formData.get("password") ?? "");
+  if (!email || !password) return { error: "Completá tu e-mail y contraseña." };
+  if (password.length < 6) return { error: "La contraseña tiene que tener al menos 6 caracteres." };
 
-  if (error || !data.url) {
-    redirect(`/login?error=${encodeURIComponent(error?.message ?? "No se pudo iniciar sesión.")}`);
-  }
-  redirect(data.url);
+  const supabase = await createClient();
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: { emailRedirectTo: `${await siteOrigin()}/auth/callback` },
+  });
+  if (error) return { error: error.message };
+
+  // With "Confirm email" enabled in Supabase, signUp returns no session until
+  // the user clicks the confirmation link.
+  if (!data.session) return { confirmEmailSent: true, email };
+  redirect("/");
 }
 
 export async function signOut() {
