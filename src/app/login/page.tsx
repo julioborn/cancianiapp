@@ -50,10 +50,19 @@ export default function LoginPage() {
               placeholder="tu@email.com"
               className="h-14 rounded-full bg-cream-100 px-5 text-wine-950 outline-none placeholder:text-wine-950/50"
             />
+            <input
+              name="password"
+              type="password"
+              placeholder="Contraseña (si ya tenés una)"
+              className="h-14 rounded-full bg-cream-100 px-5 text-wine-950 outline-none placeholder:text-wine-950/50"
+            />
             {state?.error && <p className="px-2 text-sm text-gold-500">{state.error}</p>}
             <Button type="submit" variant="wine" className="w-full" disabled={pending}>
-              {pending ? "Enviando..." : "Enviarme el link de acceso"}
+              {pending ? "Ingresando..." : "Continuar"}
             </Button>
+            <p className="px-2 text-center text-xs text-cream-100/60">
+              Con contraseña entrás al instante. Dejala vacía para recibir un link por e-mail.
+            </p>
           </form>
         ) : (
           <>

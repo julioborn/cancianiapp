@@ -13,9 +13,19 @@ async function siteOrigin() {
 
 export async function signInWithEmail(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim();
+  const password = String(formData.get("password") ?? "");
   if (!email) return { error: "Ingresá tu e-mail." };
 
   const supabase = await createClient();
+
+  // Password sign-in needs no outgoing email, so it's unaffected by the auth
+  // email rate limit — useful while a custom SMTP provider isn't set up yet.
+  if (password) {
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) return { error: error.message };
+    redirect("/");
+  }
+
   const { error } = await supabase.auth.signInWithOtp({
     email,
     options: { emailRedirectTo: `${await siteOrigin()}/auth/callback` },
