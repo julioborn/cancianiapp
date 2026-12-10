@@ -33,6 +33,7 @@ export default async function HomePage() {
       </header>
 
       <main className="flex-1 pb-10">
+        {/* Oculto a pedido — retomar más adelante.
         <section className="mx-5 overflow-hidden rounded-2xl bg-wine-gradient px-6 py-8">
           <p className="text-sm font-medium text-cream-100/80">Tradición que se comparte</p>
           <h1 className="mt-1 font-display text-4xl leading-[0.95] font-bold text-cream-100">
@@ -44,6 +45,7 @@ export default async function HomePage() {
             Cortes elegidos con cuidado para disfrutar en casa
           </p>
         </section>
+        */}
 
         <section className="mt-8 px-5">
           <h2 className="font-display text-xl font-bold text-cream-100">Elegí por categoría</h2>

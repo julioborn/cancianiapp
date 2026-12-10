@@ -125,6 +125,5 @@ join (values
   ('ojo-de-bife', '/products/ojo-de-bife.png', 0),
   ('matambre', '/products/matambre.png', 0),
   ('tomahawk', '/products/tomahawk.png', 0),
-  ('caja-de-entranas', '/products/caja-de-entranas-1.png', 0),
-  ('caja-de-entranas', '/products/caja-de-entranas-2.png', 1)
+  ('caja-de-entranas', '/products/caja-de-entranas.png', 0)
 ) as v(slug, url, sort_order) on v.slug = p.slug;
