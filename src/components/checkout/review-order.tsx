@@ -86,7 +86,7 @@ export function ReviewOrder() {
               )}
               {item.imageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={item.imageUrl} alt={item.name} className="size-full object-cover" />
+                <img src={item.imageUrl} alt={item.name} className="size-full object-contain p-4" />
               ) : (
                 <Beef className="size-12 text-wine-950/15" strokeWidth={1} />
               )}

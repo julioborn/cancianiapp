@@ -65,7 +65,7 @@ export function ProductDetailView({ product }: { product: ProductDetail }) {
             <img
               src={product.images[imageIndex]}
               alt={product.name}
-              className="size-full object-cover"
+              className="size-full object-contain p-10"
             />
           ) : (
             <Beef className="size-24 text-wine-950/15" strokeWidth={1} />

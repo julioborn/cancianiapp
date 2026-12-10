@@ -18,7 +18,12 @@ export function ProductCard({ product }: { product: CatalogProduct }) {
           </span>
         )}
         {product.imageUrl ? (
-          <Image src={product.imageUrl} alt={product.name} fill className="object-cover" />
+          <Image
+            src={product.imageUrl}
+            alt={product.name}
+            fill
+            className="object-contain p-6"
+          />
         ) : (
           <div className="flex h-full items-center justify-center text-wine-950/15">
             <Beef className="size-16" strokeWidth={1} />

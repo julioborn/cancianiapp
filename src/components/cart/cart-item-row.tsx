@@ -19,7 +19,7 @@ export function CartItemRow({ item }: { item: CartItem }) {
         )}
         {item.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={item.imageUrl} alt={item.name} className="size-full object-cover" />
+          <img src={item.imageUrl} alt={item.name} className="size-full object-contain p-3" />
         ) : (
           <Beef className="size-10 text-wine-950/15" strokeWidth={1} />
         )}
