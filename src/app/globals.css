@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  --color-wine-950: #2d071c;
+  --color-wine-800: #572842;
+  --color-wine-700: #6b3350;
+  --color-gold-500: #f2b735;
+  --color-gold-600: #d99f22;
+  --color-cream-100: #f8f4e9;
+  --color-cream-200: #f2efea;
+
+  --font-interface:
+    ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+}
+
+@theme inline {
+  --color-wine-950: var(--color-wine-950);
+  --color-wine-800: var(--color-wine-800);
+  --color-wine-700: var(--color-wine-700);
+  --color-gold-500: var(--color-gold-500);
+  --color-gold-600: var(--color-gold-600);
+  --color-cream-100: var(--color-cream-100);
+  --color-cream-200: var(--color-cream-200);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-interface);
+}
+
+body {
+  background: var(--color-cream-100);
+  color: var(--color-wine-950);
+}
+
+@layer utilities {
+  .bg-wine-gradient {
+    background: linear-gradient(180deg, var(--color-wine-950) 0%, var(--color-wine-800) 65%, var(--color-wine-700) 100%);
+  }
+}

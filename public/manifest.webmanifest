@@ -1,0 +1,10 @@
+{
+  "name": "el Corte Canciani",
+  "short_name": "el Corte",
+  "description": "Tradición que se comparte — cortes de carne a domicilio o retiro en local.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f4e9",
+  "theme_color": "#572842",
+  "icons": []
+}
